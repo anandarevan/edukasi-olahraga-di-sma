@@ -1,0 +1,169 @@
+/* style.css
+   Eksternal stylesheet untuk "Flowchart Interaktif Edukasi Pendidikan Olahraga"
+   - Gunakan bersama file HTML yang ada (tambah <link rel="stylesheet" href="style.css"> di <head>)
+*/
+:root{
+  --bg:#e9f6ff;
+  --card:#ffffff;
+  --primary:#0277bd;
+  --primary-dark:#01579b;
+  --accent:#81d4fa;
+  --muted:#6b7280;
+  --success:#28a745;
+  --danger:#e53935;
+  --glass: rgba(255,255,255,0.6);
+  --radius:12px;
+  --max-width:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:Inter, 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg), #f7fbff);
+  color:#0b1a2b;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+.container{
+  max-width:var(--max-width);
+  margin:28px auto;
+  padding:20px;
+}
+
+header.site-header{
+  background: linear-gradient(90deg,var(--primary),var(--primary-dark));
+  color:#fff;
+  padding:22px 18px;
+  text-align:center;
+  border-bottom-left-radius:18px;
+  border-bottom-right-radius:18px;
+  box-shadow: 0 6px 18px rgba(2,119,189,0.14);
+}
+header.site-header h1{margin:0;font-size:1.5rem;letter-spacing:0.2px}
+header.site-header p{margin:6px 0 0;font-size:0.95rem;opacity:0.95}
+
+main.card{
+  background:var(--card);
+  margin-top:20px;
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow: 0 12px 30px rgba(8,30,60,0.06);
+}
+
+h2.section-title{
+  color:var(--primary-dark);
+  margin:0 0 18px 0;
+  font-size:1.15rem;
+  border-bottom:3px solid var(--primary);
+  padding-bottom:8px;
+}
+
+/* Flowchart area */
+.flowchart{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+}
+
+.box{
+  background: linear-gradient(180deg,var(--glass), #fff);
+  border:1px solid rgba(2,119,189,0.12);
+  border-radius:12px;
+  padding:14px 20px;
+  width:260px;
+  text-align:center;
+  cursor:pointer;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+  user-select:none;
+}
+.box:focus, .box:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(2,119,189,0.12);
+}
+.box span.badge{
+  display:inline-block;
+  font-size:0.78rem;
+  margin-top:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(1,87,155,0.08);
+  color:var(--primary-dark);
+}
+
+.arrow{
+  width:34px;height:34px;opacity:0.95;
+}
+
+.topic{
+  width:100%;
+  max-height:300px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-top:12px;
+  display:block;
+}
+
+/* Info cards */
+.info{
+  display:none;
+  margin-top:20px;
+  padding:16px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#f3fbff,#eef9ff);
+  border-left:6px solid var(--primary);
+}
+.info h3{margin:0 0 8px 0;color:var(--primary-dark)}
+.info p{margin:0;font-size:0.98rem;color:var(--muted)}
+
+/* Footer */
+footer.site-footer{
+  margin-top:26px;
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(90deg,var(--primary-dark),var(--primary));
+  padding:12px 18px;
+  border-radius:10px;
+}
+
+/* Responsive grid for larger screens - show flowchart horizontally */
+@media(min-width:900px){
+  .flowchart{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:flex-start;
+    gap:18px 28px;
+  }
+  .box{width:220px}
+  .arrow{transform:rotate(90deg);width:20px;height:56px}
+  .info{max-width:var(--max-width);}
+}
+
+/* Small screens */
+@media(max-width:520px){
+  .container{padding:12px}
+  header.site-header h1{font-size:1.1rem}
+  .box{width:100%;padding:12px}
+}
+
+/* Accessible focus styles */
+.box:focus{outline:3px solid rgba(2,119,189,0.18);outline-offset:3px}
+
+/* Utility */
+.text-center{text-align:center}
+.mt-12{margin-top:12px}
+
+/* Optional: dark-mode friendly override if user prefers dark */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#071428;--card:#0b1a2b;--primary:#3aa3ff;--primary-dark:#2b8bef;--muted:#9fb6d1}
+  body{background:linear-gradient(180deg,#031227,#071428);color:#dbefff}
+  header.site-header{box-shadow:none}
+  main.card{background:linear-gradient(180deg,#071428,#0b1a2b);box-shadow:none}
+  .box{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.04)}
+  .info{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-left-color:var(--primary)}
+}

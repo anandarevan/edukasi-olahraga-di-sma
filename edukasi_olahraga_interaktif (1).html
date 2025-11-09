@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowchart Edukasi Pendidikan Olahraga</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #e3f2fd;
+      margin: 0;
+      color: #222;
+    }
+
+    header {
+      background-color: #0277bd;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #01579b;
+      border-bottom: 3px solid #0277bd;
+      padding-bottom: 5px;
+    }
+
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .box {
+      background-color: #e1f5fe;
+      border: 2px solid #0277bd;
+      border-radius: 10px;
+      padding: 15px 25px;
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s, background-color 0.3s;
+      cursor: pointer;
+    }
+
+    .box:hover {
+      background-color: #81d4fa;
+      transform: scale(1.05);
+    }
+
+    .arrow {
+      width: 40px;
+      height: 40px;
+    }
+
+    img.topic {
+      width: 100%;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .info {
+      display: none;
+      margin-top: 15px;
+      background: #e3f2fd;
+      border-left: 5px solid #0277bd;
+      padding: 15px;
+      border-radius: 8px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Flowchart Interaktif Edukasi Pendidikan Olahraga</h1>
+    <p>Pelajari alur kegiatan pendidikan jasmani dengan cara yang menyenangkan!</p>
+  </header>
+
+  <main>
+    <h2>Langkah-Langkah Pembelajaran</h2>
+    <div class="flowchart">
+      <div class="box" onclick="toggleInfo('start')">Mulai</div>
+      <img src="https://cdn-icons-png.flaticon.com/512/545/545682.png" class="arrow" />
+
+      <div class="box" onclick="toggleInfo('menu')">Tampilkan Menu</div>
+      <img src="https://cdn-icons-png.flaticon.com/512/545/545682.png" class="arrow" />
+
+      <div class="box" onclick="toggleInfo('materi')">Pilih Materi Olahraga</div>
+      <img src="https://cdn-icons-png.flaticon.com/512/545/545682.png" class="arrow" />
+
+      <div class="box" onclick="toggleInfo('kuis')">Kerjakan Kuis</div>
+      <img src="https://cdn-icons-png.flaticon.com/512/545/545682.png" class="arrow" />
+
+      <div class="box" onclick="toggleInfo('hasil')">Lihat Hasil & Evaluasi</div>
+      <img src="https://cdn-icons-png.flaticon.com/512/545/545682.png" class="arrow" />
+
+      <div class="box" onclick="toggleInfo('end')">Selesai</div>
+    </div>
+
+    <div id="start" class="info">
+      <h3>1. Mulai</h3>
+      <p>Pengguna membuka website Edukasi Pendidikan Olahraga untuk mempelajari materi jasmani secara interaktif.</p>
+      <img src="https://cdn.pixabay.com/photo/2016/03/27/19/40/running-1281267_1280.jpg" class="topic" />
+    </div>
+
+    <div id="menu" class="info">
+      <h3>2. Tampilkan Menu</h3>
+      <p>Sistem menampilkan navigasi: Home, Materi, Kuis, dan Tentang.</p>
+      <img src="https://cdn.pixabay.com/photo/2017/01/31/21/23/sports-2027279_1280.png" class="topic" />
+    </div>
+
+    <div id="materi" class="info">
+      <h3>3. Pilih Materi Olahraga</h3>
+      <p>Pengguna belajar tentang kebugaran jasmani, permainan bola besar, senam, dan renang.</p>
+      <img src="https://cdn.pixabay.com/photo/2014/10/22/18/58/football-498580_1280.jpg" class="topic" />
+    </div>
+
+    <div id="kuis" class="info">
+      <h3>4. Kerjakan Kuis</h3>
+      <p>Setelah belajar, pengguna menjawab pertanyaan untuk mengukur pemahaman materi olahraga.</p>
+      <img src="https://cdn.pixabay.com/photo/2017/01/31/21/22/quiz-2027293_1280.png" class="topic" />
+    </div>
+
+    <div id="hasil" class="info">
+      <h3>5. Lihat Hasil & Evaluasi</h3>
+      <p>Program menghitung skor dan memberikan umpan balik terhadap jawaban pengguna.</p>
+      <img src="https://cdn.pixabay.com/photo/2017/06/10/07/18/checklist-2389217_1280.png" class="topic" />
+    </div>
+
+    <div id="end" class="info">
+      <h3>6. Selesai</h3>
+      <p>Proses pembelajaran selesai. Pengguna dapat mengulangi atau mempelajari materi lain.</p>
+      <img src="https://cdn.pixabay.com/photo/2016/03/09/15/14/goal-1245701_1280.jpg" class="topic" />
+    </div>
+  </main>
+
+  <script>
+    function toggleInfo(id) {
+      const infos = document.querySelectorAll('.info');
+      infos.forEach(info => info.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+      window.scrollTo({ top: document.getElementById(id).offsetTop - 50, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
